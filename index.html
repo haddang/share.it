@@ -9,11 +9,21 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js","is-loading");</script>
 </head>
 <body>
 
+<div class="loader" aria-hidden="true">
+  <div class="loader__logo">
+    <img src="assets/logo.png" alt="" width="1000" height="138">
+    <span class="loader__light"></span>
+  </div>
+  <p class="loader__cap">써보기 전에 보이는 공간</p>
+</div>
+
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 
+<div class="progress" aria-hidden="true"></div>
 <header class="nav">
   <a class="nav__logo" href="#top" aria-label="SHARE.IT 처음으로"><img src="assets/logo.png" alt="SHARE.IT" width="1000" height="138"></a>
   <nav class="nav__links" aria-label="섹션">
@@ -113,14 +123,46 @@
   <article class="row">
     <div class="row__text">
       <h3>들어가기 전에, 둘러보기</h3>
-      <p>호스트가 찍은 360° 사진으로 방 안을 돌려봐요. 위에서 고른 시간대의 사진이 나와요.</p>
+      <p>호스트가 찍은 360° 사진으로 방 안을 돌려봐요. 사진을 좌우로 끌어 보세요. 아래 버튼이나 위의 시간을 바꾸면 그 시간에 찍은 사진으로 바뀌어요.</p>
     </div>
     <div class="row__media">
-      <div class="phone">
-        <div class="timed screen">
-          <img class="t-am" src="assets/screen-p12.webp" alt="아침 9시 360도 화면" width="720" height="1558" loading="lazy">
-          <img class="t-noon" src="assets/screen-p13.webp" alt="점심 1시 360도 화면" width="720" height="1558" loading="lazy">
-          <img class="t-pm" src="assets/screen-p14.webp" alt="저녁 7시 360도 화면" width="720" height="1558" loading="lazy">
+      <div class="phone pano-phone">
+        <div class="pano-app" id="pano">
+          <div class="pa-status" aria-hidden="true"><b>9:41</b>
+            <svg viewBox="0 0 66 14" class="pa-icons"><rect x="0" y="9" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="8" rx="1"/><rect x="10" y="3" width="3" height="11" rx="1"/><rect x="15" y="0" width="3" height="14" rx="1"/><path d="M29 4.5a9 9 0 0 1 12 0M31.5 7.5a5 5 0 0 1 7 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="35" cy="11" r="1.8"/><rect x="45.5" y="1" width="18" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="48" y="3.5" width="13" height="7" rx="1.6"/></svg>
+          </div>
+          <div class="pa-head" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="pa-x"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            <b>360° 둘러보기</b>
+            <span class="pa-chip">스팟 A · 입구</span>
+          </div>
+          <div class="pa-view" tabindex="0" aria-roledescription="360도 사진" aria-label="스팟 A 입구 쪽에서 찍은 360도 사진. 좌우로 끌거나 왼쪽·오른쪽 화살표 키로 방을 둘러볼 수 있어요.">
+            <canvas></canvas>
+            <span class="pa-tag pa-tag--l" data-pano-label>아침 9시 촬영</span>
+            <span class="pa-tag pa-tag--r">호스트 촬영 360°</span>
+            <span class="pa-grab" aria-hidden="true"><svg viewBox="0 0 48 24"><path d="M9 12h30M14 6l-6 6 6 6M34 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <p class="pa-hint" aria-hidden="true">← 좌우로 드래그해서 둘러보기 →</p>
+          <div class="pa-toggle" role="radiogroup" aria-label="360° 사진의 시간대">
+            <button type="button" role="radio" data-pano-set="am">아침 9시</button>
+            <button type="button" role="radio" data-pano-set="noon">점심 1시</button>
+            <button type="button" role="radio" data-pano-set="pm">저녁 7시</button>
+            <span class="pa-thumb" aria-hidden="true"></span>
+          </div>
+          <div class="pa-card">
+            <svg class="pa-plan" viewBox="-4 -4 122 206" aria-hidden="true">
+              <rect x="0" y="0" width="114" height="198" fill="#22242A" stroke="#fff" stroke-width="3"/>
+              <rect x="5" y="4" width="104" height="4" fill="#8DB6F7"/>
+              <rect x="-3" y="32" width="5" height="34" fill="#3D8EF5"/><rect x="-3" y="110" width="5" height="34" fill="#3D8EF5"/>
+              <g class="pa-cone"><path d="M85 153 L66.4 117.4 A40 40 0 0 1 103.6 117.4 Z" fill="#3D6DB4" opacity=".9"/></g>
+              <circle cx="85" cy="153" r="9" fill="#3D8EF5"/>
+            </svg>
+            <div class="pa-card__text">
+              <b>스팟 A · 입구 쪽에서 본 모습</b>
+              <small>360° 사진도 호스트가<br>아침 · 점심 · 저녁에 직접 찍어 올려요</small>
+              <span class="pa-btn" aria-hidden="true">도면 보기</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -220,7 +262,7 @@
 
 <!-- 마무리 -->
 <section class="outro">
-  <img src="assets/logo.png" alt="SHARE.IT" width="1000" height="138" loading="lazy">
+  <div class="outro__logo"><img src="assets/logo.png" alt="SHARE.IT" width="1000" height="138" loading="lazy"><span class="outro__light" aria-hidden="true"></span></div>
   <p>써보기 전에 보이는 공간</p>
   <a class="btn btn--ghost" href="#top">처음으로</a>
 </section>
